@@ -22,10 +22,9 @@ const CardChiste = ({ chiste, categoria, onPuntuar }) => {
 
     const renderStars = (rating) => {
         const stars = [];
-        const roundedRating = Math.round(rating);
         for (let i = 1; i <= 5; i++) {
             stars.push(
-                <span key={i} className={i <= roundedRating ? 'text-warning' : 'text-secondary'}>
+                <span key={i} className={i <= rating ? 'text-warning' : 'text-secondary'}>
                     ★
                 </span>
             );
