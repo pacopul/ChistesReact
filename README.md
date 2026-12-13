@@ -100,7 +100,7 @@ const { state } = useLocation();
 const categoria = state?.categoria;
 ```
 
-**Limitación actual:** la página utiliza `categoria.nombre` y `categoria.id`, por lo que necesita recibir la categoría en el estado de navegación. Si se abre directamente la URL de chistes sin ese estado, la página puede fallar. Entra desde el listado de categorías.
+La página muestra el nombre de la categoría si se recibe en el estado de navegación; en caso contrario, muestra el identificador de la URL. Este identificador también permite cargar la imagen de cada tarjeta al abrir la ruta directamente.
 
 ## Comunicación entre componentes mediante props
 
@@ -112,7 +112,7 @@ CategoriasPage
 
 ChistesPage
   ├── FormularioChiste    ← idcategoria, onChisteAgregado, onCancelar
-  └── CardChiste          ← chiste, categoria, onPuntuar
+  └── CardChiste          ← chiste, idcategoria, onPuntuar
 ```
 
 ### Del padre al hijo: datos
@@ -131,7 +131,7 @@ const CardCategoria = ({ categoria }) => {
 };
 ```
 
-De forma similar, `ChistesPage` entrega a cada `CardChiste` el objeto `chiste` y la `categoria`. La tarjeta muestra el contenido, la media y la imagen. La URL de la imagen sigue el patrón `IMG_CATEGORIA + id + ".png"`.
+De forma similar, `ChistesPage` entrega a cada `CardChiste` el objeto `chiste` y el identificador `idcategoria`. La tarjeta muestra el contenido, la media y la imagen. La URL de la imagen sigue el patrón `IMG_CATEGORIA + idcategoria + ".png"`.
 
 ### Del hijo al padre: `onPuntuar`
 
@@ -140,7 +140,7 @@ De forma similar, `ChistesPage` entrega a cada `CardChiste` el objeto `chiste` y
 ```jsx
 <CardChiste
   chiste={chiste}
-  categoria={categoria}
+  idcategoria={idcategoria}
   onPuntuar={handlePuntuar}
 />
 ```

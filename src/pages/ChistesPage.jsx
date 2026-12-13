@@ -73,7 +73,7 @@ const ChistesPage = () => {
     return (
         <main>
             <div className="d-flex justify-content-between align-items-center m-4">
-                <h3 className='btn btn-success fs-4 mb-0'>Categoría: {categoria.nombre}</h3>
+                <h3 className='btn btn-success fs-4 mb-0'>Categoría: {categoria?.nombre ?? idcategoria}</h3>
                 <button
                     className="btn btn-success fs-4"
                     onClick={() => setMostraFormulario(!mostraFormulario)}
@@ -93,7 +93,7 @@ const ChistesPage = () => {
             <div className="row gap-3">
                 {chistes.map((chiste) => (
                     <div key={chiste.id} className="col-12">
-                        <CardChiste chiste={chiste} categoria={categoria} onPuntuar={handlePuntuar} />
+                        <CardChiste chiste={chiste} idcategoria={idcategoria} onPuntuar={handlePuntuar} />
                     </div>
                 ))}
             </div>

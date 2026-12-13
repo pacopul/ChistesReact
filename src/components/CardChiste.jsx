@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { IMG_CATEGORIA } from '../service/api';
 
-const CardChiste = ({ chiste, categoria, onPuntuar }) => {
+const CardChiste = ({ chiste, idcategoria, onPuntuar }) => {
     const [guardando, setGuardando] = useState(false);
     const [mensaje, setMensaje] = useState('');
     const [error, setError] = useState('');
@@ -36,7 +36,7 @@ const CardChiste = ({ chiste, categoria, onPuntuar }) => {
         <div className="card">
             <div className="card-body d-flex align-items-start gap-3">
                 <img
-                    src={`${IMG_CATEGORIA}${categoria.id}.png`}
+                    src={`${IMG_CATEGORIA}${idcategoria}.png`}
                     alt=""
                     style={{ width: 80, height: 80, objectFit: 'contain' }}
                 />
