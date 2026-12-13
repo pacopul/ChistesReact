@@ -45,7 +45,6 @@ const CardChiste = ({ chiste, idcategoria, onPuntuar }) => {
                     <div className="mt-2 text-end">
                         <span className="text-muted fs-5">
                             {renderStars(chiste.avgpuntos)}
-                            <span className="ms-2">({chiste.avgpuntos || 0})</span>
                         </span>
                     </div>
                     <div className="mt-2">
