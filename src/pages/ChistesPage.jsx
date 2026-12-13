@@ -64,7 +64,7 @@ const ChistesPage = () => {
         <div className="container py-4">
             <div className="d-flex align-items-center gap-2" role="status">
                 <span className="spinner-border spinner-border-sm text-primary" aria-hidden="true"></span>
-                <span>Cargando categorias...</span>
+                <span>Cargando chistes...</span>
             </div>
         </div>
     );
