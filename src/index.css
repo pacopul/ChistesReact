@@ -1,0 +1,20 @@
+.rating button {
+  border: 0;
+  padding: 0 2px;
+  background: transparent;
+  font-size: 32px;
+  color: #888;
+  cursor: pointer;
+}
+
+.rating:hover button:enabled,
+.rating:focus-within button:enabled {
+  color: gold;
+}
+
+.rating:hover button:hover ~ button:enabled,
+.rating:focus-within button:focus-visible ~ button:enabled {
+  color: #888;
+}
+
+
